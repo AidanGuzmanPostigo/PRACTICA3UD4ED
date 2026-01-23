@@ -1,5 +1,6 @@
 package agenda.app;
 
+
 import java.util.List;
 
 public class Menu {
@@ -8,25 +9,22 @@ public class Menu {
 		this.consola = consola;
 	}
 	public void mostrar() {
-		System.out.println("\n====== AGENDA (Consola) ======");
-        System.out.println("1) Añadir contacto");
-        System.out.println("2) Listar contactos");
-        System.out.println("3) Buscar contacto");
-        System.out.println("4) Borrar contacto por ID");
-        System.out.println("5) Añadir teléfono a contacto");
-        System.out.println("0) Salir");
-        System.out.println("==============================");
+		consola.escribirLinea("\n====== AGENDA (Consola) ======");
+		consola.escribirLinea("1) Añadir contacto");
+        consola.escribirLinea("2) Listar contactos");
+        consola.escribirLinea("3) Buscar contacto");
+        consola.escribirLinea("4) Borrar contacto por ID");
+        consola.escribirLinea("5) Añadir teléfono a contacto");
+        consola.escribirLinea("0) Salir");
+        consola.escribirLinea("==============================");
 	}
 	public int leerOpcion() {
 		int opcion = -1;
-
         do {
-            mostrarMenu();
-            opcion = leerEntero(sc, "Opción: ");
-
+            mostrar();
+            opcion = consola.leerEntero("Opción: ");
             if (opcion == 1) {
-                Contacto nuevo = crearContacto(sc, agenda.getSiguienteId(), agenda);
-                System.out.println("Contacto añadido con ID " + nuevo.getId());
+                
 
             } else if (opcion == 2) {
                 List<Contacto> contactos = agenda.listarContactos();
@@ -82,8 +80,3 @@ public class Menu {
         return opcion;
 	}
 }
-
-
-
-//TODO: Crear la clase Menu completa, con la documentación 
-//(fijaros en la clase Consola, en el UML y en el código que ya tenéis y estamos refactorizando).
