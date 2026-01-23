@@ -1,5 +1,6 @@
 package agenda.app;
 import agenda.dominio.*;
+import java.util.List;
 public class GestorAgenda {
 	private Consola consola;
 	private Agenda agenda;
@@ -37,29 +38,49 @@ public class GestorAgenda {
             i++;
         }
 	}
-  /**
-   * Muestra por consola todos los contactos de la agenda.
-   * Si la agenda está vacía, muestra un mensaje informativo.
-   */
+	public void listarContactos() {
+		List<Contacto> contactos = agenda.listarContactos();
+        if (contactos.isEmpty()) {
+            consola.escribirLinea("La agenda está vacía.");
+        } else {
+            for (Contacto c : contactos) {
+            	consola.escribirLinea(c.toString());
+            	consola.escribirLinea("---------------------------------");
+            }
+        }
+	}
+	public void buscarContacto() {
+		String texto = consola.leerTextoNoVacio("Buscar por nombre/apellidos: ");
+        List<Contacto> resultados = agenda.buscarPorNombre(texto);
+        if (resultados.isEmpty()) {
+        	consola.escribirLinea("No se encontraron contactos.");
+        } else {
+            for (Contacto c : resultados) {
+            	consola.escribirLinea(c.toString());
+            	consola.escribirLinea("---------------------------------");
+            }
+        }
+	}
+	public void borrarContacto() {
+		int id = consola.leerEntero("ID del contacto a borrar: ");
+        boolean borrado = agenda.eliminarContactoPorId(id);
+        if (borrado) {
+            System.out.println("Contacto borrado.");
+        } else {
+            System.out.println("No existe un contacto con ese ID.");
+        }
+	}
+	public void agregarTelefono() {
+		int id = consola.leerEntero("ID del contacto al que añadir teléfono: ");
+        Contacto c = agenda.obtenerPorId(id);
 
-
-  /**
-   * Solicita un texto de búsqueda y muestra los contactos cuyo nombre o apellidos
-   * coincidan con el texto indicado.
-   */
-
-
-  /**
-   * Solicita el ID de un contacto y, si existe, lo elimina de la agenda.
-   * Muestra por consola si la operación ha tenido éxito o no.
-   */
-
-
-  /**
-   * Solicita el ID de un contacto y añade un nuevo teléfono si el contacto existe.
-   * Si no existe, muestra un mensaje informativo.
-   */
-
+        if (c == null) {
+            System.out.println("No existe un contacto con ese ID.");
+        } else {
+            crearTelefonos(c);
+            System.out.println("Teléfono añadido.");
+        }
+	}
 	private TipoVia elegirTipoVia() {
         consola.escribirLinea("Tipo de vía:");
         TipoVia[] valores = TipoVia.values();
